@@ -52,6 +52,4 @@ npm run dev
 npm run build
 ```
 
-## Author
 
-Built for the AI Platform Frontend Challenge.
