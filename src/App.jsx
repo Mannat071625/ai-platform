@@ -1,12 +1,35 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import FeatureGrid from "./components/FeatureGrid";
+import Pricing from "./components/Pricing";
+import Testimonials from "./components/Testimonials";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 function App() {
   return (
-    <main className="bg-[#172B36] text-[#F1F6F4] min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-[var(--bg)] relative">
+
       <Navbar />
-      <Hero />
-    </main>
+
+      <main>
+
+        <Hero />
+
+        <FeatureGrid />
+        <Pricing />
+
+        
+
+        <Testimonials />
+
+        <Contact />
+
+      </main>
+
+      <Footer />
+
+    </div>
   );
 }
 

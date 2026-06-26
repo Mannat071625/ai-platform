@@ -1,41 +1,443 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 @import "tailwindcss";
 
+/* ===========================
+   ROOT
+=========================== */
+
+:root{
+
+--bg:#172B36;
+--surface:#114C5A;
+--text:#F1F6F4;
+--muted:#D9E8E2;
+--yellow:#FFC801;
+--orange:#FF9932;
+
+}
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
 html{
-  scroll-behavior:smooth;
+scroll-behavior:smooth;
 }
 
 body{
-  margin:0;
-  font-family:'Inter',sans-serif;
-  background:#172B36;
-  color:#F1F6F4;
-  overflow-x:hidden;
+
+font-family:'Inter',sans-serif;
+
+background:var(--bg);
+
+color:var(--text);
+
+overflow-x:hidden;
+
+line-height:1.65;
+
+font-size:16px;
+
+-webkit-font-smoothing:antialiased;
+
 }
 
-*{
-  box-sizing:border-box;
-}
-
-h1,h2,h3,h4,h5,h6{
-  font-family:'JetBrains Mono',monospace;
+img,
+svg{
+display:block;
+max-width:100%;
 }
 
 button{
-  cursor:pointer;
+cursor:pointer;
+border:none;
+font-family:inherit;
 }
+
+input,
+textarea,
+select{
+font-family:inherit;
+color:inherit;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+/* ===========================
+   TYPOGRAPHY
+=========================== */
+
+h1{
+
+font-family:'Inter',sans-serif;
+
+font-weight:800;
+
+line-height:1.05;
+
+letter-spacing:-2px;
+
+}
+
+h2{
+
+font-family:'Inter',sans-serif;
+
+font-weight:800;
+
+line-height:1.1;
+
+}
+
+h3,
+h4,
+h5,
+h6{
+
+font-family:'Inter',sans-serif;
+
+font-weight:600;
+
+}
+
+/* ===========================
+   SECTION
+=========================== */
+
+section{
+
+position:relative;
+
+padding:90px 0;
+
+}
+
+.section{
+
+width:100%;
+
+max-width:1200px;
+
+margin:0 auto;
+
+padding:0 28px;
+
+}
+
+/* ===========================
+   GLASS
+=========================== */
 
 .glass{
-  background:rgba(255,255,255,.05);
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.08);
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(22px);
+
+-webkit-backdrop-filter:blur(22px);
+
+border:1px solid rgba(255,255,255,.08);
+
+box-shadow:
+
+0 15px 45px rgba(0,0,0,.18);
+
 }
 
-.gradientText{
-  background: linear-gradient(90deg, #FFC801, #FF9932);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+/* ===========================
+   CARD
+=========================== */
+
+.card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(22px);
+
+-webkit-backdrop-filter:blur(22px);
+
+border-radius:28px;
+
+padding:24px;
+
+box-shadow:
+
+0 15px 45px rgba(0,0,0,.18);
+
+transition:
+
+transform .35s,
+
+box-shadow .35s,
+
+border-color .35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+border-color:rgba(255,200,1,.25);
+
+box-shadow:
+
+0 20px 60px rgba(0,0,0,.22);
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.primary-btn{
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:14px 28px;
+
+border-radius:999px;
+
+font-weight:700;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#FFC801,
+
+#FF9932
+
+);
+
+color:#172B36;
+
+transition:.35s;
+
+box-shadow:
+
+0 10px 30px rgba(255,200,1,.28);
+
+}
+
+.primary-btn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+
+0 16px 36px rgba(255,200,1,.35);
+
+}
+
+.secondary-btn{
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:14px 28px;
+
+border-radius:999px;
+
+border:1px solid rgba(255,255,255,.12);
+
+background:rgba(255,255,255,.04);
+
+color:white;
+
+transition:.35s;
+
+}
+
+.secondary-btn:hover{
+
+background:rgba(255,255,255,.08);
+
+transform:translateY(-3px);
+
+}
+
+/* ===========================
+   BADGES
+=========================== */
+
+.badge{
+
+display:inline-flex;
+
+align-items:center;
+
+gap:10px;
+
+padding:10px 18px;
+
+border-radius:999px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+font-size:13px;
+
+letter-spacing:.18em;
+
+text-transform:uppercase;
+
+color:#FFC801;
+
+}
+
+/* ===========================
+   TEXT
+=========================== */
+
+.gradient{
+
+background:linear-gradient(
+
+90deg,
+
+#FFC801,
+
+#FF9932
+
+);
+
+background-clip:text;
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+.muted{
+
+color:var(--muted);
+
+}
+
+/* ===========================
+   GLOW
+=========================== */
+
+.glow{
+
+position:absolute;
+
+width:450px;
+
+height:450px;
+
+border-radius:50%;
+
+background:#FFC801;
+
+filter:blur(180px);
+
+opacity:.08;
+
+pointer-events:none;
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#172B36;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#FFC801;
+
+border-radius:999px;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:1024px){
+
+section{
+
+padding:70px 0;
+
+}
+
+.section{
+
+padding:0 22px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+h1{
+
+font-size:3rem!important;
+
+}
+
+h2{
+
+font-size:2.2rem!important;
+
+}
+
+.section{
+
+padding:0 18px;
+
+}
+
+section{
+
+padding:60px 0;
+
+}
+
+.card{
+
+padding:20px;
+
+}
+
 }

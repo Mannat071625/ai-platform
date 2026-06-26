@@ -1,134 +1,129 @@
 import { useState } from "react";
 
+const links = [
+  { name: "Features", href: "#features" },
+  { name: "Pricing", href: "#pricing" },
+  { name: "Testimonials", href: "#testimonials" },
+  { name: "Contact", href: "#contact" },
+];
+
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
 
-  const [open,setOpen]=useState(false);
+  return (
+    <header className="fixed inset-x-0 top-5 z-50">
 
-  const links=[
-    "Features",
-    "Pricing",
-    "Testimonials",
-    "Contact"
-  ];
+      <div className="section">
 
-  return(
+        <nav className="glass h-16 rounded-full flex items-center justify-between px-7">
 
-<header className="fixed top-0 left-0 w-full z-50">
+          {/* Logo */}
 
-<div className="max-w-7xl mx-auto px-6">
+          <a
+            href="#hero"
+            className="flex items-center gap-3"
+          >
 
-<div className="glass rounded-full mt-5 h-16 flex items-center justify-between px-8">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#FFC801] to-[#FF9932] text-black font-bold text-sm shadow-lg">
 
-<div className="flex items-center gap-3">
+              AI
 
-<div className="w-10 h-10 rounded-full bg-[#FFC801] text-[#172B36] font-bold flex items-center justify-center">
+            </div>
 
-AI
+            <div>
 
-</div>
+              <h2 className="text-lg font-bold tracking-wide">
 
-<div>
+                NEXUS AI
 
-<h2 className="text-lg font-bold">
+              </h2>
 
-NEXUS AI
+              <p className="text-[11px] text-[#D9E8E2]">
 
-</h2>
+                Automation Platform
 
-</div>
+              </p>
 
-</div>
+            </div>
 
-<nav className="hidden lg:flex gap-10">
+          </a>
 
-{
+          {/* Desktop */}
 
-links.map(link=>
+          <div className="hidden md:flex items-center gap-10">
 
-<a
-key={link}
-href={`#${link.toLowerCase()}`}
-className="hover:text-[#FFC801] duration-300"
->
+            {links.map((link) => (
 
-{link}
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-sm font-medium text-[#D9E8E2] transition hover:text-[#FFC801]"
+              >
 
-</a>
+                {link.name}
 
-)
+              </a>
 
-}
+            ))}
 
-</nav>
+          </div>
 
-<div className="hidden lg:block">
+          {/* CTA */}
 
-<button className="bg-[#FFC801] text-[#172B36] font-semibold px-6 py-3 rounded-full hover:scale-105 duration-300">
+          <button className="hidden md:flex items-center rounded-full bg-gradient-to-r from-[#FFC801] to-[#FF9932] px-6 py-3 text-sm font-semibold text-black shadow-lg transition-all duration-300 hover:-translate-y-1">
 
-Get Started
+            Get Started
 
-</button>
+          </button>
 
-</div>
+          {/* Mobile */}
 
-<button
+          <button
+            onClick={() => setOpen(!open)}
+            className="md:hidden text-3xl leading-none"
+          >
 
-onClick={()=>setOpen(!open)}
+            ☰
 
-className="lg:hidden text-3xl"
+          </button>
 
->
+        </nav>
 
-☰
+        {open && (
 
-</button>
+          <div className="glass mt-4 rounded-3xl p-6 md:hidden">
 
-</div>
+            <div className="flex flex-col gap-5">
 
-{
+              {links.map((link) => (
 
-open&&(
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="text-lg text-[#D9E8E2] hover:text-[#FFC801]"
+                >
 
-<div className="glass rounded-3xl mt-3 p-6 lg:hidden">
+                  {link.name}
 
-{
+                </a>
 
-links.map(link=>
+              ))}
 
-<a
+              <button className="mt-2 rounded-full bg-gradient-to-r from-[#FFC801] to-[#FF9932] py-3 font-semibold text-black">
 
-key={link}
+                Get Started
 
-href={`#${link.toLowerCase()}`}
+              </button>
 
-className="block py-3"
+            </div>
 
->
+          </div>
 
-{link}
+        )}
 
-</a>
+      </div>
 
-)
-
-}
-
-<button className="bg-[#FFC801] text-[#172B36] mt-4 w-full py-3 rounded-full font-semibold">
-
-Get Started
-
-</button>
-
-</div>
-
-)
-
-}
-
-</div>
-
-</header>
-
-);
-
+    </header>
+  );
 }
