@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+@import "tailwindcss";
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#172B36;
+  color:#F1F6F4;
+  overflow-x:hidden;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-family:'JetBrains Mono',monospace;
+}
+
+button{
+  cursor:pointer;
+}
+
+.glass{
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.gradientText{
+  background: linear-gradient(90deg, #FFC801, #FF9932);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
