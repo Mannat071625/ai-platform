@@ -1,16 +1,57 @@
-# React + Vite
+# Nexus AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern AI automation platform built with React and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Nexus AI is a responsive landing page that showcases an AI workflow platform. It highlights automation, analytics, integrations, pricing, testimonials, and contact information through a clean and modern UI.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Modern responsive design
+- AI workspace dashboard
+- Feature showcase
+- Pricing section with currency switch
+- Testimonials
+- Contact form
+- Mobile-friendly navigation
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React
+- JavaScript
+- Tailwind CSS
+- Vite
+
+## Project Structure
+
+```
+src/
+ ├── components/
+ ├── assets/
+ ├── data/
+ ├── App.jsx
+ └── main.jsx
+```
+
+## Installation
+
+```bash
+git clone <repository-url>
+
+cd nexus-ai
+
+npm install
+
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+## Author
+
+Built for the AI Platform Frontend Challenge.
