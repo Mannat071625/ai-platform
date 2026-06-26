@@ -34,22 +34,4 @@ src/
  └── main.jsx
 ```
 
-## Installation
-
-```bash
-git clone <repository-url>
-
-cd nexus-ai
-
-npm install
-
-npm run dev
-```
-
-## Build
-
-```bash
-npm run build
-```
-
 
